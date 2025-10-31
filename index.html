@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <!-- [수정] 표준 뷰포트로 되돌립니다. 스케일링은 JavaScript가 담당합니다. -->
+    <!-- [수정] 표준 뷰포트 설정. 스케일링은 JavaScript가 담당합니다. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>문방구 캡슐 뽑기</title>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -16,9 +16,8 @@
             min-height: 100vh;
             background: linear-gradient(135deg, #a2d2ff, #fff176); /* [수정] 장난감 나라 테마 */
             margin: 0;
-            /* [수정] overflow:hidden을 body가 아닌 wrapper의 부모에서 처리(필요시)
-               JavaScript 스케일링을 위해 여기서는 제거합니다. */
-            /* overflow: hidden; */
+            /* [수정] JavaScript로 스케일링되는 앱이 뷰포트를 넘어가지 않도록 overflow: hidden;을 설정합니다. */
+            overflow: hidden;
             color: #333;
         }
 
@@ -384,22 +383,6 @@
             }
         }
 
-        /* --- [삭제] --- */
-        /* 이 미디어 쿼리 방식이 작동하지 않으므로 삭제합니다.
-           대신 <meta name="viewport" content="width=700"> 설정이
-           이 역할을 자동으로 대신하게 됩니다.
-        */
-        /*
-        @media (max-width: 700px) or (max-height: 600px) {
-            #app-wrapper {
-                transform: scale( calc( min( 100vw / 700, 100vh / 600 ) ) );
-            }
-            body {
-                overflow: hidden; 
-            }
-        }
-        */
-
     </style>
 </head>
 <body>
@@ -737,4 +720,3 @@
 
 </body>
 </html>
-
